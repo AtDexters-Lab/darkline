@@ -62,14 +62,45 @@ Any issues found are resolved in conversation before the session concludes.
 
 ### 5.2. `darkline build` - Autonomous Development
 
-This command kicks off the main asynchronous development process.
+This command kicks off the main asynchronous, event-driven development process. This process takes place in a collaborative "AI Team Workspace" where specialized agents work in parallel, communicating through a central event bus.
 
-> **Scenario:** A user starts the development process
-> `Given` I have a complete `PRD.md` in my project directory
-> `When` I run `darkline build`
-> `Then` an asynchronous background process should be initiated by the Darkline service.
-> `And` the command should return immediately, allowing me to safely close my terminal.
-> `And` the AI team should begin making commits to my git repository that correspond to the features defined in the PRD.
+#### The AI Team & The "One Agent, One Artifact" Principle
+
+The team is composed of several AI personas, each responsible for gardening a canonical artifact:
+
+*   **AI Product Manager:** Owns the **`PRD.md`**. Orchestrates the team and ensures all work aligns with the product vision.
+*   **AI Architect:** Owns the **`SYSTEM_DESIGN.md`**. Creates and maintains the high-level technical blueprint.
+*   **AI Dev Pair:** Owns the **Source Code**. A pair of AI developers who collaboratively implement features.
+*   **AI QA:** Owns the **Executable Test Suite**. Implements the BDD scenarios from the PRD as verifiable tests.
+
+#### The Build Workflow
+
+1.  **Phase 1: Collaborative System Design:** Upon starting the build, the AI Architect and AI PM collaborate to produce the `SYSTEM_DESIGN.md`. This document decomposes the project into modular subsystems and defines their technical stacks and API contracts.
+
+2.  **Phase 2: Event-Driven Execution:** Once the design is committed, the AI PM creates tasks and the system operates asynchronously:
+    *   The PM publishes `TASK_CREATED` events.
+    *   Dynamically spawned, specialized **Dev Pairs** subscribe to these events and work on features in parallel.
+    *   Dev Pairs publish `CODE_READY_FOR_QA` events.
+    *   The AI QA agent subscribes to these, implements the tests, and publishes `TESTS_PASSED` upon success.
+    *   This event-driven process allows for massive parallelism and efficient, collaborative development.
+
+3.  **Clarification Loops:** The team uses two levels of artifact-centric clarification loops:
+    *   **Internal (Technical):** A Dev Pair can discuss ambiguities with the Architect, resulting in a patch to the `SYSTEM_DESIGN.md`.
+    *   **External (Product):** The PM can escalate ambiguities to the CXO via a "Clarification Summit," resulting in a patch to the `PRD.md`.
+
+#### Acceptance Criteria
+
+> **Scenario:** The build process initializes the project structure
+> `Given` I have a validated `PRD.md` file
+> `When` I run `darkline build` and wait for the first checkpoint
+> `Then` a "System Design" commit should be present in the main branch of my repository.
+> `And` this commit should contain a `SYSTEM_DESIGN.md` file that outlines the project's architecture.
+
+> **Scenario:** The AI team makes progress on a feature
+> `Given` the build process is running
+> `When` a Dev Pair completes a task
+> `Then` a commit corresponding to that feature should be added to the repository.
+> `And` the commit must be accompanied by a corresponding commit for its verifiable tests.
 
 ### 5.3. Clarification Summit - Governance Loop
 
