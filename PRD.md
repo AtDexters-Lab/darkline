@@ -115,14 +115,39 @@ A synchronous, real-time meeting to resolve ambiguities.
 
 ### 5.4. `darkline status` - On-Demand Reporting
 
-Provides an immediate, high-level summary of the project's status.
+Provides a concise, at-a-glance summary of the project's status by querying the AI Product Manager of the running build process.
 
-> **Scenario:** A user checks project progress
-> `Given` a `darkline build` process is active for my project.
-> `When` I run the command `darkline status`.
-> `Then` I should receive a summary in my console stating what feature is currently in progress, overall completion estimates, and any active blockers.
+The report is structured to give a CXO-level overview:
 
-### 5.5. `darkline release` - PRD-Defined Delivery
+*   **Project Health:** A single, clear status like `[Active]`, `[Blocked]`, or `[Idle]`.
+*   **Overall Progress:** A concrete measure of progress, such as `Features: 3 of 10 completed`.
+*   **Active Workstreams:** A list of tasks being worked on in parallel by the AI Dev Pairs.
+*   **Blockers / Attention Needed:** An actionable list of any items that are stuck or require the CXO's input.
+*   **Recent Activity:** A high-level log of the last few major accomplishments.
+
+> **Scenario:** A user requests a status report for an active project
+> `Given` a `darkline build` process is active with multiple workstreams in progress
+> `And` one workstream is blocked, requiring CXO attention
+> `When` I run the command `darkline status`
+> `Then` the output MUST be a structured report containing the following sections: "Project Health", "Overall Progress", "Active Workstreams", "Blockers / Attention Needed", and "Recent Activity".
+> `And` the "Blockers / Attention Needed" section MUST clearly identify the blocked workstream and the reason.
+
+### 5.5. `darkline report <topic>` - Deep-Dive Reporting
+
+Provides detailed, deep-dive reports on specific aspects of the project. This command allows the CXO to access rich KPIs without cluttering the main status view.
+
+Example topics for MVP include:
+*   **`team`**: Shows the full roster of all AI agents, their roles, and current status.
+*   **`effort`**: Provides a breakdown of effort (e.g., derived from agent-hours) per completed feature or subsystem to highlight complexity hotspots.
+*   **`financials`**: Reports on elapsed time and cost (e.g., actual cloud spend or proxy metrics).
+*   **`quality`**: Displays key quality metrics like test coverage and bug detection rates.
+
+> **Scenario:** A user requests a detailed report
+> `Given` a `darkline build` process is active
+> `When` I run the command `darkline report effort`
+> `Then` I should receive a detailed breakdown of effort metrics for each completed feature.
+
+### 5.6. `darkline release` - PRD-Defined Delivery
 
 Triggers the release workflow as defined by the user in the PRD.
 
