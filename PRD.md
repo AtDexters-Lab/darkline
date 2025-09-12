@@ -192,6 +192,23 @@ Triggers a quality-gated process to release a new, versioned increment of the pr
 > `And` a GitHub Release for `v1.0.0` MUST be published.
 > `And` this release MUST include the software artifact, release notes, and a snapshot of the `PRD.md`.
 
+### 5.7. `darkline upgrade` - Dependency Management
+
+This command provides a safe, user-initiated workflow to upgrade a project's underlying toolchain and dependencies (e.g., Python libraries, npm packages) to their latest stable versions.
+
+#### The Upgrade Workflow
+
+1.  **Trigger:** The CXO runs `darkline upgrade` in an existing project directory.
+2.  **Regression Build:** The system creates a temporary sandbox and attempts to perform a full project build from the original PRD, but using the newly updated dependencies.
+3.  **Validation:** The output of the regression build is compared against the project's main branch to ensure no breaking changes or regressions were introduced.
+4.  **Proposal:** If validation is successful, the system proposes a new commit to the project that pins the new, validated dependency versions.
+
+> **Scenario:** A user upgrades project dependencies
+> `Given` a project is using an older set of dependencies
+> `When` I run the command `darkline upgrade`
+> `Then` the system MUST validate that the latest stable dependencies pass a full regression build.
+> `And` upon success, a new commit updating the project's dependency files MUST be proposed.
+
 ## 6. Deployment (for Darkline itself)
 
 Darkline is a command-line interface (CLI) tool.
@@ -206,7 +223,13 @@ This section defines the financial or resource constraints for the project. The 
 *   **Operational Cost:** <$100 / month
 *   **Resource Tier:** "Free Tier Only" for all cloud services.
 
-## 8. Out of Scope for MVP
+## 8. Core Architecture Mandates (for Darkline itself)
+
+To ensure long-term maintainability and to leverage the rapid advancements in agentic AI, the Darkline system itself must be built on a specific architectural principle:
+
+*   **Agent Implementation:** The AI personas (PM, Architect, Devs, etc.) should be implemented by orchestrating specialized, pre-existing CLI-based AI agents (e.g., Gemini CLI, Codex CLI), rather than by interacting directly with foundational model APIs.
+
+## 9. Out of Scope for MVP
 
 *   Support for existing / brownfield projects.
 *   A graphical user interface (GUI). All interaction is via CLI and the `PRD.md`.
