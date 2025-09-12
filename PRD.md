@@ -160,16 +160,30 @@ Example topics for MVP include:
 > `When` I run the command `darkline report effort`
 > `Then` I should receive a detailed breakdown of effort metrics for each completed feature.
 
-### 5.6. `darkline release` - PRD-Defined Delivery
+### 5.6. `darkline release` - Quality-Gated Delivery
 
-Triggers the release workflow as defined by the user in the PRD.
+Triggers a quality-gated process to release a new, versioned increment of the product. The release mechanism itself is defined in the `## Deployment` section of the PRD.
 
-> **Scenario:** A user wants to test the latest version
-> `Given` the `## Deployment` section of my `PRD.md` defines the release artifact as a local Docker image.
-> `And` the AI team has completed one or more features.
-> `When` I run the command `darkline release`.
-> `Then` Darkline should execute the steps to build the specified Docker image.
-> `And` it should provide me with the `docker run` command to test the release locally.
+#### The Release Workflow
+
+1.  **Pre-Release Checklist:** When the command is run, the AI PM initiates a fully automated quality gate. The release is aborted unless all checks pass:
+    *   **Feature Completeness:** All targeted features are fully implemented.
+    *   **QA Pass Rate:** 100% of the automated test suite is passing.
+    *   **PRD Alignment:** The state of the codebase is consistent with the `PRD.md`.
+
+2.  **Build & Document:** If the checklist passes, the AI team builds the release artifact and the AI PM generates a set of `RELEASE_NOTES.md` summarizing the new features and changes.
+
+3.  **Tagging & Publication:** The release is finalized by:
+    *   Creating a semantic version git tag (e.g., `v0.1.0`) on the main branch.
+    *   Creating a formal GitHub Release tied to this tag.
+    *   Attaching the release artifact and a snapshot of the `PRD.md` for that version to the GitHub Release page for easy access and perfect traceability.
+
+> **Scenario:** A user releases a new version of the product
+> `Given` all features for the `v1.0` release are complete and all tests are passing
+> `When` I run the command `darkline release`
+> `Then` a git tag `v1.0.0` MUST be created.
+> `And` a GitHub Release for `v1.0.0` MUST be published.
+> `And` this release MUST include the software artifact, release notes, and a snapshot of the `PRD.md`.
 
 ## 6. Deployment (for Darkline itself)
 
