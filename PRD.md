@@ -69,7 +69,7 @@ This command kicks off the main asynchronous, event-driven development process. 
 
 The team is composed of several AI personas, each responsible for gardening a canonical artifact:
 
-*   **AI Product Manager:** Owns the **`PRD.md`**. A solo role to ensure a single, consistent point of contact and clear project orchestration.
+*   **AI Product Manager:** Owns the **`PRD.md`**. A solo role to ensure a single, consistent point of contact. The PM is the master orchestrator of the AI team, responsible for translating the PRD into a task backlog and ensuring that changes in one artifact trigger the necessary updates in others.
 *   **AI Architect Pair:** Owns the **`SYSTEM_DESIGN.md`**. A pair of AI architects who collaborate to ensure the high-level technical blueprint is robust, well-vetted, and aligned with long-term goals.
 *   **AI Dev Pair:** Owns the **Source Code**. A pair of AI developers who collaboratively implement features. For projects with a user interface, Dev Pairs should prioritize creating a clean, functional UI based on a standard design system, architected to be easily 'themed' in later iterations.
 *   **AI QA:** Owns the **Executable Test Suite**. A solo role focused on implementing the BDD scenarios from the PRD as verifiable tests.
