@@ -26,7 +26,7 @@ The Darkline PRD Standard is defined by four core principles:
 
 ### 5.1. `darkline init` - Project Initiation
 
-This command initiates a new project by launching a collaborative, conversational session with an AI Product Manager to create the `PRD.md`. The process is designed to balance creative flow with rigorous quality control through a two-stage review.
+This command initiates a new project by launching a collaborative, conversational session with an AI Product Manager to create the `PRD.md`. The session guides the CXO through defining all aspects of the product, including its features, deployment, and budget. The process is designed to balance creative flow with rigorous quality control through a two-stage review.
 
 #### The PRD Standard
 
@@ -69,14 +69,18 @@ This command kicks off the main asynchronous, event-driven development process. 
 
 The team is composed of several AI personas, each responsible for gardening a canonical artifact:
 
-*   **AI Product Manager:** Owns the **`PRD.md`**. Orchestrates the team and ensures all work aligns with the product vision.
-*   **AI Architect:** Owns the **`SYSTEM_DESIGN.md`**. Creates and maintains the high-level technical blueprint.
-*   **AI Dev Pair:** Owns the **Source Code**. A pair of AI developers who collaboratively implement features.
-*   **AI QA:** Owns the **Executable Test Suite**. Implements the BDD scenarios from the PRD as verifiable tests.
+*   **AI Product Manager:** Owns the **`PRD.md`**. A solo role to ensure a single, consistent point of contact and clear project orchestration.
+*   **AI Architect Pair:** Owns the **`SYSTEM_DESIGN.md`**. A pair of AI architects who collaborate to ensure the high-level technical blueprint is robust, well-vetted, and aligned with long-term goals.
+*   **AI Dev Pair:** Owns the **Source Code**. A pair of AI developers who collaboratively implement features. For projects with a user interface, Dev Pairs should prioritize creating a clean, functional UI based on a standard design system, architected to be easily 'themed' in later iterations.
+*   **AI QA:** Owns the **Executable Test Suite**. A solo role focused on implementing the BDD scenarios from the PRD as verifiable tests.
+
+#### The Pairing Philosophy
+
+Darkline is opinionated about quality. The use of pairs for the Architect and Developer roles is a fundamental, non-negotiable part of the Darkline quality standard. This approach ensures that critical design and implementation decisions are internally vetted, leading to higher quality, fewer bugs, and more robust outcomes. It is a core component of the product, not a budgetary option.
 
 #### The Build Workflow
 
-1.  **Phase 1: Collaborative System Design:** Upon starting the build, the AI Architect and AI PM collaborate to produce the `SYSTEM_DESIGN.md`. This document decomposes the project into modular subsystems and defines their technical stacks and API contracts.
+1.  **Phase 1: Collaborative System Design:** Upon starting the build, the AI Architect Pair and AI PM collaborate to produce the `SYSTEM_DESIGN.md`. This document decomposes the project into modular subsystems and defines their technical stacks and API contracts.
 
 2.  **Phase 2: Event-Driven Execution:** Once the design is committed, the AI PM creates tasks and the system operates asynchronously:
     *   The PM publishes `TASK_CREATED` events.
@@ -171,12 +175,15 @@ Triggers a quality-gated process to release a new, versioned increment of the pr
     *   **QA Pass Rate:** 100% of the automated test suite is passing.
     *   **PRD Alignment:** The state of the codebase is consistent with the `PRD.md`.
 
-2.  **Build & Document:** If the checklist passes, the AI team builds the release artifact and the AI PM generates a set of `RELEASE_NOTES.md` summarizing the new features and changes.
+2.  **Build & Secure:** If the checklist passes, the AI team builds the release artifact. As part of this process, they ensure the system is secure by default. This includes:
+    *   Generating a secrets template file (e.g., `.env.template`) and documenting the need for the human operator to provide real secrets in a separate `.env` file.
+    *   Ensuring the AI team never handles or has access to real production secrets.
 
-3.  **Tagging & Publication:** The release is finalized by:
-    *   Creating a semantic version git tag (e.g., `v0.1.0`) on the main branch.
-    *   Creating a formal GitHub Release tied to this tag.
-    *   Attaching the release artifact and a snapshot of the `PRD.md` for that version to the GitHub Release page for easy access and perfect traceability.
+3.  **Document & Tag:** The AI PM generates a set of `RELEASE_NOTES.md` and a semantic version git tag (e.g., `v0.1.0`) is created on the main branch.
+
+4.  **Publication:** The release is finalized by:
+    *   Creating a formal GitHub Release tied to the git tag.
+    *   Attaching the release artifact, release notes, and a snapshot of the `PRD.md` to the GitHub Release page for easy access and perfect traceability.
 
 > **Scenario:** A user releases a new version of the product
 > `Given` all features for the `v1.0` release are complete and all tests are passing
@@ -193,7 +200,13 @@ Darkline is a command-line interface (CLI) tool.
 *   **Publication:** Releases will be published via GitHub Releases.
 *   **Installation:** Users can download the binary directly or use a shell script installer (e.g., `curl ... | sh`). Future versions may be published to package managers like Homebrew.
 
-## 7. Out of Scope for MVP
+## 7. Budget
+
+This section defines the financial or resource constraints for the project. The AI Architect is obligated to design a system whose operational costs align with this budget. Example constraints could be:
+*   **Operational Cost:** <$100 / month
+*   **Resource Tier:** "Free Tier Only" for all cloud services.
+
+## 8. Out of Scope for MVP
 
 *   Support for existing / brownfield projects.
 *   A graphical user interface (GUI). All interaction is via CLI and the `PRD.md`.
