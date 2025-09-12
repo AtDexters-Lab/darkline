@@ -20,6 +20,7 @@ The Darkline PRD Standard is defined by four core principles:
 2.  **Executable:** Every statement must be translatable into a concrete action (code, test, or configuration) by the AI team.
 3.  **Intrinsically Testable:** Every requirement must be accompanied by a clear, machine-readable definition of how to verify its successful implementation.
 4.  **Extensible & Well-Gardened:** The document must be semantically structured to be intelligently updated over time, with its history preserved in Git.
+5.  **Current & World-Aware:** All AI agents must actively leverage real-time web access to ensure their analyses, recommendations, and implementations reflect the latest, cutting-edge industry standards, security practices, and best-in-class solutions.
 
 ## 5. Features
 
@@ -29,7 +30,7 @@ This command initiates a new project by launching a collaborative, conversationa
 
 #### The PRD Standard
 
-The primary output of the `init` session is a `PRD.md` file that must adhere to the Darkline PRD Standard, as defined by the four Core Principles.
+The primary output of the `init` session is a `PRD.md` file that must adhere to the Darkline PRD Standard, as defined by the five Core Principles.
 
 #### Stage 1: Continuous Review
 
@@ -102,16 +103,28 @@ The team is composed of several AI personas, each responsible for gardening a ca
 > `Then` a commit corresponding to that feature should be added to the repository.
 > `And` the commit must be accompanied by a corresponding commit for its verifiable tests.
 
-### 5.3. Clarification Summit - Governance Loop
+### 5.3. Clarification Summit - Moderated Governance
 
-A synchronous, real-time meeting to resolve ambiguities.
+This is a structured, real-time meeting to resolve high-impact ambiguities. It is designed to respect the CXO's time by presenting solutions, not problems, and ensuring decisions are captured as product-level requirements.
 
-> **Scenario:** The AI team requires a decision
-> `Given` the AI team is working on a feature from the `PRD.md`.
-> `And` it encounters an ambiguity not covered by the PRD.
-> `When` a "Clarification Summit" is triggered by the AI Product Manager.
-> `Then` I should receive a Slack notification with a clear agenda and an invitation to join a session.
-> `And` after a decision is reached in the session, the `PRD.md` file should be automatically updated with a patch that I approve.
+#### The "What, Not How" Principle
+
+The sole output of a summit is a patch to the `PRD.md`. This patch must only describe the product-level decision (the "what" and "why"). It must not contain technical implementation details (the "how"), which are left to the autonomy of the AI team.
+
+#### The Workflow
+
+1.  **Trigger & Internal Prep:** The AI PM identifies a critical ambiguity and convenes the relevant agents (e.g., Architect, Dev Pair) for a pre-meeting.
+2.  **Solution Brainstorming:** The agents research and prepare 2-3 potential solutions, complete with pros and cons, leveraging the "Current & World-Aware" principle.
+3.  **The Invitation:** The AI PM sends a structured Slack message to the CXO containing the question, impact analysis, proposed solutions, and a list of AI attendees.
+4.  **The Moderated Summit:** The meeting is a turn-based, text-based discussion strictly moderated by the AI PM. Each AI agent presents their analysis in an orderly fashion, after which the CXO can ask questions.
+5.  **The PRD Patch & Approval:** Based on the CXO's final decision, the AI PM drafts a product-level patch for the `PRD.md` and presents it for approval.
+
+> **Scenario:** A Clarification Summit is conducted successfully
+> `Given` the AI team requires a high-impact product decision
+> `When` a Clarification Summit is held
+> `Then` the summit MUST be a moderated, turn-based discussion with active participation from all relevant AI agents.
+> `And` the AI team MUST present at least two pre-researched solutions with pros and cons.
+> `And` the resulting patch to the `PRD.md` MUST describe the product-level decision, not the technical implementation.
 
 ### 5.4. `darkline status` - On-Demand Reporting
 
